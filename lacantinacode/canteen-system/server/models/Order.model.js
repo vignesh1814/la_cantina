@@ -10,14 +10,20 @@ const orderItemSchema = new mongoose.Schema({
 }, { _id: false });
 
 const orderSchema = new mongoose.Schema({
-  userId:       { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  items:        { type: [orderItemSchema], required: true, validate: v => v.length > 0 },
+  userId:       { type: mongoose.Schema.Types.ObjectId,
+                  ref: 'User', required: true },
+  stallId:      { type: mongoose.Schema.Types.ObjectId,
+                  ref: 'Stall', required: true },
+  items:        { type: [orderItemSchema],
+                  required: true,
+                  validate: v => v.length > 0 },
   totalPrice:   { type: Number, required: true, min: 0 },
   status:       { type: String, enum: ORDER_STATUSES, default: 'Placed' },
   estimatedMins:{ type: Number, min: 0, default: null },
 }, { timestamps: true });
 
 orderSchema.index({ userId: 1 });
+orderSchema.index({ stallId: 1 });
 orderSchema.index({ status: 1, createdAt: -1 });
 
 orderSchema.statics.STATUSES = ORDER_STATUSES;

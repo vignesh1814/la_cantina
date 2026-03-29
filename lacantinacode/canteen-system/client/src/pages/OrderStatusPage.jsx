@@ -8,39 +8,58 @@ const OrderStatusPage = () => {
 
   if (error) {
     return (
-      <div className="container" style={{textAlign: 'center', marginTop: '2rem'}}>
-        <div className="error">Failed to load order. It might not exist or you don't have permission.</div>
-        <Link to="/menu">Return to Menu</Link>
+      <div className="max-w-md mx-auto mt-20 p-8 bg-red-50 border border-red-200 rounded-2xl text-center">
+        <svg className="w-16 h-16 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <h3 className="text-xl font-bold text-red-800 mb-2">Order Not Found</h3>
+        <p className="text-red-600 mb-6">Failed to load this order. It might not exist or you don't have permission to view it.</p>
+        <Link to="/" className="inline-block bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-xl transition-colors">
+          Return Home
+        </Link>
       </div>
     );
   }
 
-  if (!status) return <div>Loading order status...</div>;
+  if (!status) {
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
+      </div>
+    );
+  }
 
   return (
-    <div style={{maxWidth: '600px', margin: '0 auto'}}>
-      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-        <h2>Order Confirmation</h2>
-        <span style={{color: '#6b7280'}}>ID: {id}</span>
+    <div className="max-w-2xl mx-auto px-4 py-12">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+        <h1 className="text-3xl font-bold text-slate-800">Order Tracker</h1>
+        <div className="mt-2 sm:mt-0 bg-slate-100 text-slate-600 font-medium px-4 py-2 rounded-lg text-sm border border-slate-200 tracking-wide">
+          ID: <span className="font-bold text-slate-800 uppercase">{id.slice(-6)}</span>
+        </div>
       </div>
       
-      <p style={{fontSize: '1.25rem', textAlign: 'center', marginTop: '1rem'}}>
-        Your order is currently <span style={{fontWeight: 'bold', color: '#3b82f6'}}>{status}</span>
-      </p>
-
-      <StatusTracker status={status} estimatedMins={estimatedMins} />
+      <div className="mb-12">
+        <StatusTracker status={status} estimatedMins={estimatedMins} />
+      </div>
 
       {status === 'Ready' && (
-        <div style={{marginTop: '2rem', textAlign: 'center', backgroundColor: '#ecfdf5', color: '#047857', padding: '1.5rem', borderRadius: '8px'}}>
-          <h2 style={{margin: 0}}>Your order is ready for pickup!</h2>
-          <p>Please present your student ID and Order ID at the counter.</p>
+        <div className="text-center bg-emerald-50 border-2 border-emerald-200 p-8 rounded-2xl shadow-sm transform transition-all hover:scale-105">
+          <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h2 className="text-2xl font-black text-emerald-800 mb-2">Your order is ready!</h2>
+          <p className="text-emerald-700 font-medium text-lg">Head to the stall and present your Order ID at the counter.</p>
         </div>
       )}
 
       {status === 'Delivered' && (
-        <div style={{marginTop: '2rem', textAlign: 'center'}}>
-          <h3>Enjoy your meal!</h3>
-          <Link to="/menu">Order Again</Link>
+        <div className="text-center bg-white border border-slate-200 p-8 rounded-2xl shadow-sm">
+          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-4xl">🎉</span>
+          </div>
+          <h3 className="text-2xl font-bold text-slate-800 mb-2">Hope you enjoyed your meal!</h3>
+          <p className="text-slate-500 mb-6 font-medium">Thank you for ordering with LaCantina.</p>
+          <Link to="/" className="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all">
+            Order Again
+          </Link>
         </div>
       )}
     </div>

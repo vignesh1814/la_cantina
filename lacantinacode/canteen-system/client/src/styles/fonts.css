@@ -1,0 +1,21 @@
+/* Typography tokens (loaded via index.html Google Fonts) */
+
+:root {
+  --font-body: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-brand: "Cinzel Decorative", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.brand-shadow {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+

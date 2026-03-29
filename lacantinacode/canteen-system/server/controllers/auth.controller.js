@@ -51,5 +51,10 @@ exports.getMe = async (req, res) => {
     error.statusCode = 404;
     throw error;
   }
-  res.json(user);
+  res.json({
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  });
 };

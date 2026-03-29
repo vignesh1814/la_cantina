@@ -18,7 +18,13 @@ exports.updateOrderStatus = async (req, res) => {
     const e = new Error('Order not found'); e.statusCode = 404; throw e;
   }
 
-  if (status) order.status = status;
+  if (status) {
+    const TRANSITIONS = { Placed:['Preparing'], Preparing:['Ready'], Ready:['Delivered'], Delivered:[] };
+    if (!TRANSITIONS[order.status].includes(status)) {
+      const e = new Error(`Cannot transition from ${order.status} to ${status}`); e.statusCode = 400; throw e;
+    }
+    order.status = status;
+  }
   if (estimatedMins !== undefined) order.estimatedMins = estimatedMins;
 
   await order.save();

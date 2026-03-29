@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-03-29T18:25:00.000Z",
+  "version": 3,
+  "recurringBugs": [
+    {
+      "id": "BUG-001",
+      "title": "Mongoose insertMany bypasses pre-save middleware",
+      "description": "Using User.insertMany() skips bcrypt password hashing. The two-phase workaround (insertMany + o.save()) causes double-hashing. Always use User.create() for hashed fields.",
+      "area": "database/seeding",
+      "severity": "CRITICAL",
+      "resolution": "Use User.create() (or User.collection.insertMany() with pre-hashed passwords)",
+      "foundInRun": 1,
+      "fixedInRun": 2
+    }
+  ],
+  "weakAreas": [
+    {
+      "area": "Rate limiting",
+      "description": "No rate limiter on auth endpoints. Login can be brute-forced.",
+      "test": "Not tested (non-destructive policy)",
+      "confirmed": false
+    },
+    {
+      "area": "Pagination",
+      "description": "All list endpoints return unbounded results. Will degrade with large datasets.",
+      "test": "Not tested — small seed dataset masks the issue",
+      "confirmed": false
+    }
+  ],
+  "flakyFlows": [],
+  "testPriorities": [
+    "Auth login/register (role-critical)",
+    "Cart cross-stall enforcement",
+    "IDOR on order status endpoint",
+    "Order state machine transition enforcement",
+    "Admin/Owner role separation",
+    "Input validation and HTML escaping"
+  ],
+  "edgeCasesToWatch": [
+    "User registers with HTML in name field (Fixed by .escape())",
+    "Order status reversal by admin (Fixed by state guard)",
+    "Cart add with qty <= 0",
+    "Stall not found (invalid ObjectId vs valid ObjectId that doesn't exist)",
+    "Admin creates FoodItem without stallId (Fixed by validateAdminMenuItem)"
+  ]
+}

@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
+import AddItemModal from '../../components/AddItemModal';
+import EditItemModal from '../../components/EditItemModal';
 
 const AdminMenuPage = () => {
   const [menu, setMenu] = useState([]);
-  const [formData, setFormData] = useState({ name: '', price: '', category: 'Meals', isAvailable: true });
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
 
   const fetchMenu = async () => {
     const res = await api.get('/menu');
@@ -12,40 +15,42 @@ const AdminMenuPage = () => {
 
   useEffect(() => { fetchMenu(); }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleAdd = async (payload) => {
     try {
-      const payload = { ...formData, price: Number(formData.price) };
       await api.post('/admin/menu', payload);
-      setFormData({ name: '', price: '', category: 'Meals', isAvailable: true });
+      setShowAddModal(false);
       fetchMenu();
     } catch (err) {
       alert('Failed to add item');
     }
   };
 
-  const handleToggle = async (id, currentState) => {
-    await api.put(`/admin/menu/${id}`, { isAvailable: !currentState });
-    fetchMenu();
+  const handleEdit = async (id, payload) => {
+    try {
+      await api.put(`/admin/menu/${id}`, payload);
+      setEditingItem(null);
+      fetchMenu();
+    } catch (err) {
+      alert('Failed to update item');
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (window.confirm("Are you sure you want to delete this menu item?")) {
+      try {
+        await api.delete(`/admin/menu/${id}`);
+        fetchMenu();
+      } catch (err) {
+        alert('Failed to delete item');
+      }
+    }
   };
 
   return (
     <div>
-      <h2>Manage Menu</h2>
-      <div className="card">
-        <h3>Add New Item</h3>
-        <form onSubmit={handleSubmit} style={{display: 'flex', gap: '1rem', flexWrap: 'wrap'}}>
-          <input type="text" placeholder="Name" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} style={{flex: 1}} />
-          <input type="number" min="0" placeholder="Price" required value={formData.price} onChange={e => setFormData({...formData, price: e.target.value})} style={{width: '100px'}} />
-          <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} style={{width: '150px'}}>
-            <option>Meals</option><option>Snacks</option><option>Beverages</option>
-          </select>
-          <label style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
-            <input type="checkbox" checked={formData.isAvailable} onChange={e => setFormData({...formData, isAvailable: e.target.checked})} style={{width: 'auto', marginBottom: 0}} />
-            Available
-          </label>
-          <button type="submit">Add Item</button>
-        </form>
+      <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+        <h2>Manage Menu</h2>
+        <button onClick={() => setShowAddModal(true)}>+ Add New Item</button>
       </div>
 
       <div style={{marginTop: '2rem'}}>
@@ -55,15 +60,24 @@ const AdminMenuPage = () => {
               <h4 style={{margin: '0 0 0.5rem 0'}}>{m.name} <span style={{fontSize: '0.8rem', color: 'gray'}}>({m.category})</span></h4>
               <p style={{margin: 0}}>₹{m.price}</p>
             </div>
-            <button 
-              onClick={() => handleToggle(m._id, m.isAvailable)}
-              style={{backgroundColor: m.isAvailable ? '#10b981' : '#ef4444'}}
-            >
-              {m.isAvailable ? 'Available' : 'Out of Stock'}
-            </button>
+            <div style={{display: 'flex', gap: '0.5rem'}}>
+              <span style={{padding: '0.5rem', borderRadius: '4px', backgroundColor: m.isAvailable ? '#ecfdf5' : '#fef2f2', color: m.isAvailable ? '#10b981' : '#ef4444'}}>
+                {m.isAvailable ? 'Available' : 'Out of Stock'}
+              </span>
+              <button 
+                onClick={() => setEditingItem(m)}
+                style={{backgroundColor: '#3b82f6'}}
+              >
+                Edit
+              </button>
+              <button onClick={() => handleDelete(m._id)} style={{backgroundColor: '#ef4444'}}>Delete</button>
+            </div>
           </div>
         ))}
       </div>
+
+      {showAddModal && <AddItemModal onAdd={handleAdd} onClose={() => setShowAddModal(false)} />}
+      {editingItem && <EditItemModal item={editingItem} onEdit={handleEdit} onClose={() => setEditingItem(null)} />}
     </div>
   );
 };

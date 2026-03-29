@@ -1,0 +1,373 @@
+{
+  "generatedAt": "2026-03-29T19:25:27.007Z",
+  "projectRoot": "D:\\dev\\projects\\personal\\lacantina",
+  "backend": {
+    "serverDir": "lacantinacode\\canteen-system\\server",
+    "routes": [
+      {
+        "file": "routes\\admin.routes.js",
+        "base": "/api/admin.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/orders"
+          },
+          {
+            "method": "PUT",
+            "path": "/orders/:id/status"
+          },
+          {
+            "method": "POST",
+            "path": "/menu"
+          },
+          {
+            "method": "PUT",
+            "path": "/menu/:id"
+          },
+          {
+            "method": "DELETE",
+            "path": "/menu/:id"
+          }
+        ]
+      },
+      {
+        "file": "routes\\auth.routes.js",
+        "base": "/api/auth.routes",
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/register"
+          },
+          {
+            "method": "POST",
+            "path": "/login"
+          },
+          {
+            "method": "GET",
+            "path": "/me"
+          }
+        ]
+      },
+      {
+        "file": "routes\\canteen.routes.js",
+        "base": "/api/canteen.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "GET",
+            "path": "/:canteenId/stalls"
+          }
+        ]
+      },
+      {
+        "file": "routes\\cart.routes.js",
+        "base": "/api/cart.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "POST",
+            "path": "/add"
+          },
+          {
+            "method": "PUT",
+            "path": "/update/:itemId"
+          }
+        ]
+      },
+      {
+        "file": "routes\\menu.routes.js",
+        "base": "/api/menu.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "GET",
+            "path": "/:id"
+          }
+        ]
+      },
+      {
+        "file": "routes\\orders.routes.js",
+        "base": "/api/orders.routes",
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/"
+          },
+          {
+            "method": "GET",
+            "path": "/"
+          },
+          {
+            "method": "GET",
+            "path": "/:id/status"
+          }
+        ]
+      },
+      {
+        "file": "routes\\owner.routes.js",
+        "base": "/api/owner.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/menu"
+          },
+          {
+            "method": "POST",
+            "path": "/menu"
+          },
+          {
+            "method": "PUT",
+            "path": "/menu/:id"
+          },
+          {
+            "method": "GET",
+            "path": "/orders"
+          },
+          {
+            "method": "PUT",
+            "path": "/orders/:id/status"
+          }
+        ]
+      },
+      {
+        "file": "routes\\stall.routes.js",
+        "base": "/api/stall.routes",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/:stallId/menu"
+          }
+        ]
+      }
+    ],
+    "models": [
+      {
+        "name": "Canteen",
+        "fields": [
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "imageUrl",
+            "type": "String"
+          },
+          {
+            "name": "isActive",
+            "type": "Boolean"
+          }
+        ],
+        "file": "models\\Canteen.model.js"
+      },
+      {
+        "name": "Cart",
+        "fields": [
+          {
+            "name": "itemId",
+            "type": "mongoose.Schema.Types.ObjectId"
+          },
+          {
+            "name": "qty",
+            "type": "Number"
+          }
+        ],
+        "file": "models\\Cart.model.js"
+      },
+      {
+        "name": "FoodItem",
+        "fields": [],
+        "file": "models\\FoodItem.model.js"
+      },
+      {
+        "name": "Order",
+        "fields": [
+          {
+            "name": "itemId",
+            "type": "mongoose.Schema.Types.ObjectId"
+          },
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "price",
+            "type": "Number"
+          },
+          {
+            "name": "qty",
+            "type": "Number"
+          }
+        ],
+        "file": "models\\Order.model.js"
+      },
+      {
+        "name": "Stall",
+        "fields": [
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "canteenId",
+            "type": "mongoose.Schema.Types.ObjectId"
+          },
+          {
+            "name": "ownerId",
+            "type": "mongoose.Schema.Types.ObjectId"
+          },
+          {
+            "name": "imageUrl",
+            "type": "String"
+          },
+          {
+            "name": "isActive",
+            "type": "Boolean"
+          }
+        ],
+        "file": "models\\Stall.model.js"
+      },
+      {
+        "name": "User",
+        "fields": [
+          {
+            "name": "name",
+            "type": "String"
+          },
+          {
+            "name": "email",
+            "type": "String"
+          },
+          {
+            "name": "password",
+            "type": "String"
+          },
+          {
+            "name": "role",
+            "type": "String",
+            "enum": [
+              "student",
+              "stall_owner",
+              "admin"
+            ]
+          }
+        ],
+        "file": "models\\User.model.js"
+      }
+    ],
+    "auth": {
+      "roles": [
+        "stall_owner",
+        "admin",
+        "student"
+      ],
+      "authMiddleware": true
+    }
+  },
+  "frontend": {
+    "clientDir": "lacantinacode\\canteen-system\\client",
+    "routes": [
+      {
+        "path": "/",
+        "component": "RootLayout"
+      },
+      {
+        "path": "login",
+        "component": "LoginPage"
+      },
+      {
+        "path": "register",
+        "component": "RegisterPage"
+      },
+      {
+        "path": "canteens/:id/stalls",
+        "component": "NotFoundPage"
+      },
+      {
+        "path": "stalls/:id/menu",
+        "component": "DashboardPage"
+      },
+      {
+        "path": "cart",
+        "component": "CanteenPage"
+      },
+      {
+        "path": "orders/:id",
+        "component": "StallMenuPage"
+      },
+      {
+        "path": "owner",
+        "component": "CartPage"
+      },
+      {
+        "path": "admin",
+        "component": "OrderStatusPage"
+      },
+      {
+        "path": "admin/menu",
+        "component": "OwnerDashboard"
+      },
+      {
+        "path": "*",
+        "component": "AdminDashboard"
+      }
+    ],
+    "pages": [
+      {
+        "file": "src\\app\\pages\\AdminDashboard.tsx",
+        "name": "AdminDashboard"
+      },
+      {
+        "file": "src\\app\\pages\\AdminMenuPage.tsx",
+        "name": "AdminMenuPage"
+      },
+      {
+        "file": "src\\app\\pages\\CanteenPage.tsx",
+        "name": "CanteenPage"
+      },
+      {
+        "file": "src\\app\\pages\\CartPage.tsx",
+        "name": "CartPage"
+      },
+      {
+        "file": "src\\app\\pages\\DashboardPage.tsx",
+        "name": "DashboardPage"
+      },
+      {
+        "file": "src\\app\\pages\\LoginPage.tsx",
+        "name": "LoginPage"
+      },
+      {
+        "file": "src\\app\\pages\\NotFoundPage.tsx",
+        "name": "NotFoundPage"
+      },
+      {
+        "file": "src\\app\\pages\\OrderStatusPage.tsx",
+        "name": "OrderStatusPage"
+      },
+      {
+        "file": "src\\app\\pages\\OwnerDashboard.tsx",
+        "name": "OwnerDashboard"
+      },
+      {
+        "file": "src\\app\\pages\\RegisterPage.tsx",
+        "name": "RegisterPage"
+      },
+      {
+        "file": "src\\app\\pages\\StallMenuPage.tsx",
+        "name": "StallMenuPage"
+      }
+    ]
+  },
+  "notes": {
+    "routeDiscovery": "Backend routes inferred from server/routes/*.js and index.js base registration. Frontend routes inferred from client/src/app/routes.tsx."
+  }
+}

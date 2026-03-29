@@ -1,8 +1,11 @@
 const Order = require('../models/Order.model');
-const { createOrderFromCart } = require('../services/order.service');
+const { createOrderFromCart, createOrderFromPayload } = require('../services/order.service');
 
 exports.placeOrder = async (req, res) => {
-  const order = await createOrderFromCart(req.user.id);
+  const hasBodyItems = Array.isArray(req.body?.items) && req.body.items.length > 0;
+  const order = hasBodyItems
+    ? await createOrderFromPayload(req.user.id, req.body)
+    : await createOrderFromCart(req.user.id);
   res.status(201).json({ message: 'Order placed successfully', order });
 };
 

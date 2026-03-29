@@ -15,8 +15,18 @@ exports.addToCart = async (req, res) => {
   }
 
   let cart = await Cart.findOne({ userId: req.user.id });
-  if (!cart) {
-    cart = new Cart({ userId: req.user.id, items: [] });
+  
+  if (!cart || cart.items.length === 0) {
+    if (!cart) cart = new Cart({ userId: req.user.id, items: [] });
+    cart.stallId = item.stallId;
+  } else {
+    const ALLOW_CROSS_STALL_CART = false;
+    if (!ALLOW_CROSS_STALL_CART) {
+      if (cart.stallId && cart.stallId.toString() !== item.stallId.toString()) {
+        const e = new Error('Cart allows items from a single stall only. Clear cart first.');
+        e.statusCode = 400; throw e;
+      }
+    }
   }
 
   const existingItemIndex = cart.items.findIndex(i => i.itemId.toString() === itemId);
@@ -47,6 +57,10 @@ exports.updateCartItem = async (req, res) => {
 
   if (qty === 0) {
     cart.items.splice(itemIndex, 1);
+    // If cart is now empty, clear stall attachment
+    if (cart.items.length === 0) {
+      cart.stallId = null;
+    }
   } else {
     cart.items[itemIndex].qty = qty;
   }

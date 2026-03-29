@@ -9,7 +9,7 @@ const validate = (req, res, next) => {
 };
 
 exports.validateRegister = [
-  body('name').trim().notEmpty().withMessage('Name is required'),
+  body('name').trim().notEmpty().escape().withMessage('Name is required'),
   body('email').isEmail().normalizeEmail().withMessage('Valid email required'),
   body('password')
     .isLength({ min: 8 }).withMessage('Min 8 characters')
@@ -29,6 +29,15 @@ exports.validateMenuItem = [
   body('price').isFloat({ min: 0 }).withMessage('Price >= 0'),
   body('category').isIn(['Meals', 'Snacks', 'Beverages']).withMessage('Invalid Category'),
   body('isAvailable').optional().isBoolean(),
+  validate,
+];
+
+exports.validateAdminMenuItem = [
+  body('name').trim().notEmpty().escape().withMessage('Name is required'),
+  body('price').isFloat({ min: 0 }).withMessage('Price >= 0'),
+  body('category').isIn(['Meals', 'Snacks', 'Beverages']).withMessage('Invalid Category'),
+  body('isAvailable').optional().isBoolean(),
+  body('stallId').isMongoId().withMessage('Valid stallId required'),
   validate,
 ];
 

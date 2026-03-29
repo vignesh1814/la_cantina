@@ -1,0 +1,48 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+**/node_modules/
+
+# Caches
+**/.vite/
+**/.cache/
+.turbo/
+
+# Build outputs
+dist/
+**/dist/
+build/
+**/build/
+
+# QA ephemeral logs (optional: remove next two lines to version findings)
+qa/logs/run.log
+qa/logs/findings.json
+
+# Local / scratch
+docs/temp/
+docs/temp.zip
+docs/temp.txt
+**/tmp_drop.js
+lacantinacode/canteen-system/client/build.log
+lacantinacode/canteen-system/client/build_result.txt
+
+# Optional: coverage
+coverage/
+**/coverage/
